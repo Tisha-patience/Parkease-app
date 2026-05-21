@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login Form{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100 ">
+  <div class="card shadow-lg p-4" style="max-width: 400px; width: 100%;">
+   <h2 class="text-center fw-bold text-secondary mb-4">
+  ParkEase System Login
+</h2>
+<p class="text-center text-muted">
+  Access your account to manage parking and vehicle services
+</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form|crispy }}
+      <button type="submit" class="btn btn-secondary w-100 mt-3">Login</button>
+    </form>
+    <div class="text-center mt-3">
+      <p class="mb-0">Don't have an account? 
+        <a href="{% url 'register_user' %}" class="text-decoration-none text-success fw-bold">
+          Register here
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
